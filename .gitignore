@@ -1,0 +1,34 @@
+# 依赖（部署时由 Vercel 自动安装，不需要推上去）
+node_modules/
+
+# 构建产物（Vercel 会重新构建）
+dist/
+.astro/
+
+# 本地环境变量
+.env
+.env.local
+.env.*.local
+
+# 编辑器/系统
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+*.swp
+*.swo
+
+# 日志
+*.log
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+
+# 调试
+.cache/
+
+# Claude 工具配置（本地开发用，不推公开）
+.claude/
+
+# 个人技术档案（本地参考，不推公开）
+tasks/

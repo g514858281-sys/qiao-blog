@@ -1,0 +1,58 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import BlogCard from '../../components/BlogCard.astro';
+import { getCollection } from 'astro:content';
+
+const allPosts = await getCollection('blog');
+const sortedPosts = allPosts.sort((a, b) => b.data.date.getTime() - a.data.date.getTime());
+
+const allTags = [...new Set(sortedPosts.flatMap(p => p.data.tags || []))];
+---
+
+<BaseLayout title="技术博客" description="AI + 材料检测领域的技术分享与实践经验">
+  <section class="pt-28 md:pt-36 pb-24">
+    <div class="max-w-6xl mx-auto px-6">
+      <div class="max-w-3xl mb-14">
+        <span class="eyebrow mb-6">技术博客</span>
+        <h1 class="font-display font-700 text-fluid-5xl text-ink leading-[1.05] mb-6 mt-4 tracking-tight text-balance">
+          <span class="display-italic">思考</span>与<span class="display-italic">实践</span>
+        </h1>
+        <p class="text-fluid-lg text-ink-muted leading-relaxed text-pretty">
+          记录 AI + 检测领域的技术探索、工具开发心得和行业观察。
+        </p>
+      </div>
+
+      <!-- Tags filter -->
+      {allTags.length > 0 && (
+        <div class="flex flex-wrap gap-2 mb-12 pb-8 border-b border-line">
+          <span class="px-3.5 py-1.5 bg-brand text-white text-fluid-xs font-medium rounded-full">
+            全部
+          </span>
+          {allTags.map(tag => (
+            <span class="px-3.5 py-1.5 bg-white text-ink-muted text-fluid-xs font-medium rounded-full border border-line hover:border-brand hover:text-brand transition-colors cursor-pointer">
+              {tag}
+            </span>
+          ))}
+        </div>
+      )}
+
+      {sortedPosts.length > 0 ? (
+        <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-6 md:gap-8">
+          {sortedPosts.map(post => (
+            <BlogCard
+              title={post.data.title}
+              description={post.data.description}
+              date={post.data.date}
+              tags={post.data.tags}
+              slug={post.id}
+            />
+          ))}
+        </div>
+      ) : (
+        <div class="text-center py-20">
+          <p class="text-fluid-base text-ink-muted">文章撰写中，敬请期待...</p>
+        </div>
+      )}
+    </div>
+  </section>
+</BaseLayout>

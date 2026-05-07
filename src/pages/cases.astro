@@ -1,0 +1,44 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import CaseCard from '../components/CaseCard.astro';
+import { getCollection } from 'astro:content';
+
+const allCases = await getCollection('cases');
+const sortedCases = allCases.sort((a, b) => b.data.date.getTime() - a.data.date.getTime());
+---
+
+<BaseLayout title="案例展示" description="真实项目案例，展示服务能力与交付质量">
+  <section class="pt-28 md:pt-36 pb-24">
+    <div class="max-w-6xl mx-auto px-6">
+      <div class="max-w-3xl mb-16">
+        <span class="eyebrow mb-6">案例展示</span>
+        <h1 class="font-display font-700 text-fluid-5xl text-ink leading-[1.05] mb-6 mt-4 tracking-tight text-balance">
+          真实交付，
+          <span class="display-italic">用结果说话</span>
+        </h1>
+        <p class="text-fluid-lg text-ink-muted leading-relaxed text-pretty">
+          以下为脱敏后的真实项目案例，展示从需求理解到成果交付的完整过程。
+        </p>
+      </div>
+
+      {sortedCases.length > 0 ? (
+        <div class="grid md:grid-cols-2 gap-6 md:gap-8">
+          {sortedCases.map(c => (
+            <CaseCard
+              title={c.data.title}
+              description={c.data.description}
+              date={c.data.date}
+              client={c.data.client}
+              tags={c.data.tags}
+              slug={c.id}
+            />
+          ))}
+        </div>
+      ) : (
+        <div class="text-center py-20">
+          <p class="text-fluid-base text-ink-muted">案例整理中，敬请期待...</p>
+        </div>
+      )}
+    </div>
+  </section>
+</BaseLayout>

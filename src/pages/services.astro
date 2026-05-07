@@ -1,0 +1,341 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+---
+
+<BaseLayout title="服务项目" description="AI 知识库构建 | 检测数据处理与分析">
+  <section class="pt-28 md:pt-36 pb-24">
+    <div class="max-w-6xl mx-auto px-6">
+      <!-- Header -->
+      <div class="max-w-3xl mb-20">
+        <span class="eyebrow mb-6">服务项目</span>
+        <h1 class="font-display font-700 text-fluid-5xl text-ink leading-[1.05] mb-6 mt-4 tracking-tight text-balance">
+          专业服务，
+          <span class="display-italic">精准交付</span>
+        </h1>
+        <p class="text-fluid-lg text-ink-muted leading-relaxed text-pretty">
+          以 AI 知识库构建为主，材料检测数据处理为辅。每个项目都有标准化流程，确保交付质量。
+        </p>
+      </div>
+
+      <!-- Service 1 (主): AI 知识库构建 -->
+      <div id="knowledge" class="mb-24 scroll-mt-24">
+        <!-- 醒目的"主推"标识 -->
+        <div class="inline-flex items-center gap-2 px-3 py-1 bg-brand-tint rounded-full mb-6">
+          <span class="w-1.5 h-1.5 rounded-full bg-brand"></span>
+          <span class="text-fluid-xs font-medium text-brand uppercase tracking-wider">主推服务</span>
+        </div>
+
+        <!-- 标题与定位 -->
+        <div class="grid lg:grid-cols-12 gap-10 lg:gap-16 mb-16">
+          <div class="lg:col-span-8">
+            <div class="flex items-center gap-4 mb-6">
+              <div class="w-14 h-14 rounded-2xl bg-brand-tint flex items-center justify-center">
+                <svg class="w-7 h-7" fill="none" stroke="#2B5F4A" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M19.5 14.25v-2.625a3.375 3.375 0 00-3.375-3.375h-1.5A1.125 1.125 0 0113.5 7.125v-1.5a3.375 3.375 0 00-3.375-3.375H8.25m0 12.75h7.5m-7.5 3H12M10.5 2.25H5.625c-.621 0-1.125.504-1.125 1.125v17.25c0 .621.504 1.125 1.125 1.125h12.75c.621 0 1.125-.504 1.125-1.125V11.25a9 9 0 00-9-9z" />
+                </svg>
+              </div>
+              <h2 class="font-display font-700 text-fluid-3xl text-ink tracking-tight">AI 知识库构建</h2>
+            </div>
+
+            <p class="font-display font-500 italic text-fluid-2xl text-brand leading-snug mb-5 tracking-tight">
+              让团队 3 年的隐性经验，5 秒就能调出来。
+            </p>
+            <p class="text-fluid-base text-ink-muted leading-relaxed">
+              知识不该藏在某个人的脑子里、某个 Word 文档里、或者翻不到底的聊天记录里。
+              <span class="text-ink">把它沉淀为可被 AI 调用的资产，是这个时代最值钱的事。</span>
+            </p>
+          </div>
+        </div>
+
+        <!-- 痛点共鸣区 -->
+        <div class="mb-16">
+          <div class="flex items-center gap-3 mb-7">
+            <span class="w-8 h-px bg-gold"></span>
+            <h3 class="font-display font-600 text-fluid-xs text-gold-deep uppercase tracking-widest">你是不是也遇到过</h3>
+          </div>
+
+          <div class="grid md:grid-cols-2 gap-4">
+            {[
+              {
+                num: '01',
+                pain: '客户问起 3 年前合作的细节',
+                detail: '翻了半小时聊天记录、邮件、文档，最后还是凭印象答了一个不确定的版本。',
+              },
+              {
+                num: '02',
+                pain: '新人入职第一周',
+                detail: '你重复回答了同样的 SOP 问题 8 遍。每个新人都从零开始问一遍。',
+              },
+              {
+                num: '03',
+                pain: '最懂业务的同事提出离职',
+                detail: '那一刻你才发现，60% 的关键经验只在他脑子里，没有任何记录。',
+              },
+              {
+                num: '04',
+                pain: 'AI 已经全民普及',
+                detail: '可你的内部资料还散在 50 个 Word 文档里，AI 想帮你也调不动。',
+              },
+            ].map(item => (
+              <div class="bg-bg-alt/50 border border-line rounded-2xl p-6 md:p-7 hover:border-gold/40 transition-colors">
+                <div class="flex items-start gap-4">
+                  <span class="font-display font-700 italic text-fluid-2xl text-gold/80 leading-none mt-1">{item.num}</span>
+                  <div>
+                    <h4 class="font-display font-600 text-fluid-base text-ink mb-1.5">{item.pain}</h4>
+                    <p class="text-fluid-sm text-ink-muted leading-relaxed">{item.detail}</p>
+                  </div>
+                </div>
+              </div>
+            ))}
+          </div>
+        </div>
+
+        <!-- 代价区（损失感） -->
+        <div class="bg-brand text-white rounded-2xl p-8 md:p-12 mb-16 relative overflow-hidden">
+          <!-- 装饰 -->
+          <div class="absolute -top-8 -right-8 w-48 h-48 bg-gold/15 rounded-full blur-3xl"></div>
+          <div class="relative z-10 max-w-2xl">
+            <div class="font-display font-700 italic text-fluid-3xl leading-tight mb-4 text-balance">
+              "知识没沉淀的代价，<br />永远不会出现在财报里。"
+            </div>
+            <p class="text-fluid-base text-white/80 leading-relaxed">
+              每月浪费在"找信息"上的小时数 × 团队时薪 = 真金白银。<br />
+              因为新人慢上手 3 个月而非 1 周，工资成本差出几万。<br />
+              因为客户档案没记录而错过的复购，永远不会回来。
+            </p>
+          </div>
+        </div>
+
+        <!-- 愿景勾勒（After 状态） -->
+        <div class="mb-16">
+          <div class="flex items-center gap-3 mb-7">
+            <span class="w-8 h-px bg-brand"></span>
+            <h3 class="font-display font-600 text-fluid-xs text-brand uppercase tracking-widest">如果有一天</h3>
+          </div>
+
+          <div class="space-y-3 max-w-3xl">
+            {[
+              { icon: '⚡', text: '5 秒钟，找到任何客户的合作历史、偏好、痛点记录' },
+              { icon: '🎓', text: '新人入职第 1 天，就能用 AI 助手回答 80% 的内部问题' },
+              { icon: '💾', text: '老员工离职前 1 周，把脑子里的经验完整"导出"到知识库' },
+              { icon: '🌙', text: '你睡觉的时候，AI 替你检索全部内部资料，给团队打 24 小时工' },
+              { icon: '📈', text: '3 年后回头看，知识库就是你最值钱的数字资产，竞争对手抄不走' },
+            ].map(item => (
+              <div class="flex items-start gap-4 py-3 border-b border-line/60 last:border-0">
+                <span class="text-fluid-xl flex-shrink-0 mt-0.5">{item.icon}</span>
+                <p class="text-fluid-base text-ink leading-relaxed">{item.text}</p>
+              </div>
+            ))}
+          </div>
+        </div>
+
+        <!-- 服务清单 + 适用场景侧栏 -->
+        <div class="grid lg:grid-cols-12 gap-10 lg:gap-16 mb-16">
+          <div class="lg:col-span-7">
+            <div class="flex items-center gap-3 mb-7">
+              <span class="w-8 h-px bg-brand"></span>
+              <h3 class="font-display font-600 text-fluid-xs text-brand uppercase tracking-widest">具体能为你做什么</h3>
+            </div>
+
+            <div class="space-y-4">
+              {[
+                {
+                  title: '知识库体系设计',
+                  desc: '根据你的业务场景设计分类、标签、索引结构。不是套模板，是为你这一摊事量身定做。',
+                  tag: '体系化',
+                },
+                {
+                  title: '结构化数据整理',
+                  desc: '把散在聊天记录、文档、笔记、邮件里的知识提取出来，去重、分类、关联。Word/PDF/Markdown/微信聊天记录都能处理。',
+                  tag: '提效',
+                },
+                {
+                  title: 'AI 对话知识库',
+                  desc: '搭建一个能用自然语言查询的 AI 助手。团队成员问"客户 X 上次为什么砍价"，5 秒返回答案 + 出处。',
+                  tag: '智能化',
+                },
+                {
+                  title: '持续维护 SOP 移交',
+                  desc: '我做完不是终点。给你一套维护 SOP，新内容怎么收、怎么标、怎么入库——保证知识库随业务持续生长。',
+                  tag: '长期',
+                },
+              ].map(item => (
+                <div class="card-editorial p-6 md:p-7">
+                  <div class="flex items-start justify-between gap-3 mb-2">
+                    <h3 class="font-display font-700 text-fluid-lg text-ink">{item.title}</h3>
+                    <span class="px-2.5 py-1 bg-brand-tint text-brand text-fluid-xs font-medium rounded-full whitespace-nowrap">{item.tag}</span>
+                  </div>
+                  <p class="text-fluid-sm text-ink-muted leading-relaxed">{item.desc}</p>
+                </div>
+              ))}
+            </div>
+          </div>
+
+          <div class="lg:col-span-5">
+            <div class="card-editorial p-7 md:p-8 sticky top-28">
+              <h3 class="font-display font-600 text-fluid-xs text-ink uppercase tracking-widest mb-5">适用场景</h3>
+              <ul class="space-y-3.5">
+                {[
+                  '企业内部知识沉淀与传承',
+                  '团队 SOP 和最佳实践管理',
+                  '客户档案与项目经验管理',
+                  '个人知识体系梳理（IP / 创业者）',
+                  '行业数据结构化整理',
+                  'AI 对话助手接入私有知识',
+                ].map(item => (
+                  <li class="flex items-start gap-3 text-fluid-sm text-ink-muted">
+                    <svg class="w-4 h-4 text-brand flex-shrink-0 mt-0.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                      <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7" />
+                    </svg>
+                    <span>{item}</span>
+                  </li>
+                ))}
+              </ul>
+
+              <div class="mt-7 pt-6 border-t border-line">
+                <h4 class="font-display font-600 text-fluid-xs text-ink uppercase tracking-widest mb-3">交付周期</h4>
+                <p class="text-fluid-sm text-ink-muted leading-relaxed mb-4">
+                  根据规模 1-4 周。<span class="text-ink font-medium">先做 PoC 小范围验证</span>，看到效果再扩大。不让你提前付全款。
+                </p>
+              </div>
+
+              <div class="mt-5 pt-5 border-t border-line">
+                <h4 class="font-display font-600 text-fluid-xs text-ink uppercase tracking-widest mb-3">行业参考</h4>
+                <p class="text-fluid-sm text-ink-muted leading-relaxed">
+                  专业 AI 知识库咨询单项目 <span class="font-medium text-ink">通常 10 万+</span>。我的报价更友好，<span class="text-brand font-medium">效果一样落地</span>。
+                </p>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- 差异化背书（自己的故事） -->
+        <div class="rounded-2xl border border-brand/20 bg-brand-tint/40 p-8 md:p-10">
+          <div class="grid md:grid-cols-12 gap-8 items-start">
+            <div class="md:col-span-3">
+              <div class="w-20 h-20 rounded-full bg-brand flex items-center justify-center mb-3">
+                <span class="font-display font-700 text-white italic text-fluid-2xl">桥</span>
+              </div>
+              <p class="text-fluid-xs text-ink-faint uppercase tracking-widest font-medium">为什么选我</p>
+            </div>
+
+            <div class="md:col-span-9">
+              <p class="font-display font-600 italic text-fluid-xl text-ink leading-snug mb-4 text-balance">
+                "我自己用同一套方法，<br class="hidden md:block" />
+                管理了 200+ 文件、4 年聊天记录、4 类标签的个人知识库。"
+              </p>
+              <p class="text-fluid-base text-ink-muted leading-relaxed mb-3">
+                不是卖概念。是先做出来，给自己用顺了，再帮别人做。
+              </p>
+              <p class="text-fluid-base text-ink-muted leading-relaxed">
+                3 年材料检测一线工程师 + 2 年 DeepSeek / GPT 重度使用 + Python 自动化工具开发。
+                技术栈、踩过的坑、整理方法论——全是亲手验证过的。
+              </p>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="editorial-divider-thick my-20"></div>
+
+      <!-- Service 2 (辅): 检测数据处理与分析 -->
+      <div id="detection" class="scroll-mt-24">
+        <!-- 辅助服务标识 -->
+        <div class="inline-flex items-center gap-2 px-3 py-1 bg-gold-tint rounded-full mb-6">
+          <span class="w-1.5 h-1.5 rounded-full bg-gold"></span>
+          <span class="text-fluid-xs font-medium text-gold-deep uppercase tracking-wider">专业辅助</span>
+        </div>
+
+        <div class="grid lg:grid-cols-12 gap-10 lg:gap-16">
+          <div class="lg:col-span-7">
+            <div class="flex items-center gap-4 mb-6">
+              <div class="w-14 h-14 rounded-2xl bg-gold-tint flex items-center justify-center">
+                <svg class="w-7 h-7" fill="none" stroke="#C8924E" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M9 19v-6a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2a2 2 0 002-2zm0 0V9a2 2 0 012-2h2a2 2 0 012 2v10m-6 0a2 2 0 002 2h2a2 2 0 002-2m0 0V5a2 2 0 012-2h2a2 2 0 012 2v14a2 2 0 01-2 2h-2a2 2 0 01-2-2z" />
+                </svg>
+              </div>
+              <h2 class="font-display font-700 text-fluid-3xl text-ink tracking-tight">检测数据处理与分析</h2>
+            </div>
+
+            <p class="text-fluid-base text-ink-muted leading-relaxed mb-10">
+              3 年材料力学测试一线经验，专注于将检测行业的重复性数据处理工作自动化。从原始测试数据到专业分析报告，全流程提速 5-10 倍。
+            </p>
+
+            <div class="space-y-4">
+              {[
+                {
+                  title: '测试数据处理',
+                  desc: '拉伸、拉拔、弯曲、摩擦、穿刺等力学测试数据的批量处理。包括应力-应变曲线生成、关键参数提取（屈服强度 / 抗拉强度 / 断后伸长率）、异常值识别。',
+                  tag: '核心服务',
+                },
+                {
+                  title: '分析报告自动化',
+                  desc: '基于测试数据自动生成专业分析报告。包含数据表格、图表、结论分析，支持自定义模板和标准格式。',
+                  tag: '高效交付',
+                },
+                {
+                  title: '自动化工具定制',
+                  desc: '根据客户特定需求开发 Python 数据处理工具。打包为 exe 可执行文件，无需编程基础即可使用。',
+                  tag: '长期价值',
+                },
+              ].map(item => (
+                <div class="card-editorial p-6 md:p-7">
+                  <div class="flex items-start justify-between gap-3 mb-2">
+                    <h3 class="font-display font-700 text-fluid-lg text-ink">{item.title}</h3>
+                    <span class="px-2.5 py-1 bg-gold-tint text-gold-deep text-fluid-xs font-medium rounded-full whitespace-nowrap">{item.tag}</span>
+                  </div>
+                  <p class="text-fluid-sm text-ink-muted leading-relaxed">{item.desc}</p>
+                </div>
+              ))}
+            </div>
+          </div>
+
+          <div class="lg:col-span-5">
+            <div class="card-editorial p-7 md:p-8 sticky top-28">
+              <h3 class="font-display font-600 text-fluid-xs text-ink uppercase tracking-widest mb-6">服务流程</h3>
+              <div class="space-y-5">
+                {[
+                  { step: '01', title: '需求沟通', desc: '了解测试类型、数据格式、报告要求' },
+                  { step: '02', title: '方案报价', desc: '给出具体方案和报价，确认后开始' },
+                  { step: '03', title: '数据处理', desc: '自动化处理 + 人工校验' },
+                  { step: '04', title: '交付验收', desc: '交付成果物，按需修改至满意' },
+                ].map((item, i, arr) => (
+                  <div class="flex gap-4">
+                    <div class="flex flex-col items-center flex-shrink-0">
+                      <div class="w-9 h-9 rounded-full bg-gold-tint flex items-center justify-center">
+                        <span class="text-fluid-xs font-display font-700 text-gold-deep">{item.step}</span>
+                      </div>
+                      {i < arr.length - 1 && <div class="w-px h-8 bg-line mt-1"></div>}
+                    </div>
+                    <div class="pb-2">
+                      <h4 class="font-display font-600 text-fluid-base text-ink">{item.title}</h4>
+                      <p class="text-fluid-sm text-ink-muted mt-1">{item.desc}</p>
+                    </div>
+                  </div>
+                ))}
+              </div>
+
+              <div class="mt-7 pt-6 border-t border-line">
+                <h4 class="font-display font-600 text-fluid-xs text-ink uppercase tracking-widest mb-3">交付周期</h4>
+                <p class="text-fluid-sm text-ink-muted leading-relaxed">
+                  常规 1-3 天，报告生成 2-5 天。急单可加急。
+                </p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- CTA -->
+      <div class="mt-24 text-center">
+        <p class="text-fluid-base text-ink-muted mb-6">有需求或想了解更多？</p>
+        <a href="/contact" class="btn-primary">
+          联系咨询
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 8l4 4m0 0l-4 4m4-4H3" />
+          </svg>
+        </a>
+      </div>
+    </div>
+  </section>
+</BaseLayout>

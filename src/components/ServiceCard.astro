@@ -1,0 +1,57 @@
+---
+interface Props {
+  icon: string;
+  title: string;
+  description: string;
+  features: string[];
+  href: string;
+  variant?: 'green' | 'gold';
+}
+
+const { icon, title, description, features, href, variant = 'green' } = Astro.props;
+const accentColor = variant === 'gold' ? 'gold' : 'brand';
+---
+
+<a href={href} class="group block card-editorial p-8 md:p-10">
+  <div class="flex items-start justify-between mb-6">
+    <!-- Icon -->
+    <div class:list={[
+      'w-12 h-12 rounded-xl flex items-center justify-center transition-colors',
+      variant === 'gold' ? 'bg-gold-tint' : 'bg-brand-tint',
+    ]}>
+      <span set:html={icon} />
+    </div>
+
+    <!-- Arrow -->
+    <div class="w-9 h-9 rounded-full border border-line flex items-center justify-center text-ink-faint group-hover:border-brand group-hover:text-brand group-hover:rotate-[-45deg] transition-all duration-300">
+      <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 8l4 4m0 0l-4 4m4-4H3" />
+      </svg>
+    </div>
+  </div>
+
+  <!-- Title -->
+  <h3 class="font-display font-700 text-fluid-2xl text-ink mb-3 leading-tight tracking-tight">
+    {title}
+  </h3>
+
+  <!-- Description -->
+  <p class="text-fluid-base text-ink-muted leading-relaxed mb-6">
+    {description}
+  </p>
+
+  <!-- Features -->
+  <ul class="space-y-2.5">
+    {features.map(feature => (
+      <li class="flex items-start gap-2.5 text-fluid-sm text-ink-muted">
+        <svg class:list={[
+          'w-4 h-4 flex-shrink-0 mt-0.5',
+          variant === 'gold' ? 'text-gold' : 'text-brand',
+        ]} fill="none" stroke="currentColor" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7" />
+        </svg>
+        <span>{feature}</span>
+      </li>
+    ))}
+  </ul>
+</a>

@@ -1,0 +1,56 @@
+---
+interface Props {
+  title: string;
+  description: string;
+  date: Date;
+  client?: string;
+  tags?: string[];
+  slug: string;
+}
+
+const { title, description, date, client, tags = [], slug } = Astro.props;
+
+const formattedDate = date.toLocaleDateString('zh-CN', {
+  year: 'numeric',
+  month: 'short',
+  day: 'numeric',
+});
+---
+
+<a href={`/cases/${slug}`} class="group block card-editorial p-7 md:p-8">
+  <!-- Top row -->
+  <div class="flex items-center justify-between mb-5">
+    <span class="inline-flex items-center gap-1.5 text-fluid-xs text-gold font-medium uppercase tracking-wider">
+      <span class="w-1 h-1 rounded-full bg-gold"></span>
+      案例
+    </span>
+    <time class="text-fluid-xs text-ink-faint">{formattedDate}</time>
+  </div>
+
+  <!-- Title -->
+  <h3 class="font-display font-700 text-fluid-xl text-ink mb-2 leading-tight tracking-tight group-hover:text-brand transition-colors">
+    {title}
+  </h3>
+
+  {client && (
+    <p class="text-fluid-xs text-ink-faint mb-3 italic font-display">
+      {client}
+    </p>
+  )}
+
+  <!-- Description -->
+  <p class="text-fluid-sm text-ink-muted leading-relaxed mb-5 line-clamp-3">
+    {description}
+  </p>
+
+  <!-- Tags -->
+  {tags.length > 0 && (
+    <div class="flex flex-wrap gap-1.5">
+      {tags.map(tag => (
+        <span class="px-2.5 py-1 bg-bg-alt text-fluid-xs text-ink-muted rounded-full">
+          {tag}
+        </span>
+      ))}
+    </div>
+  )}
+</a>

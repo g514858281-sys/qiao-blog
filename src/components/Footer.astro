@@ -1,0 +1,71 @@
+---
+const year = new Date().getFullYear();
+---
+
+<footer class="bg-bg-alt/60 border-t border-line">
+  <div class="max-w-6xl mx-auto px-6 py-16 md:py-20">
+    <div class="grid md:grid-cols-12 gap-10 md:gap-8">
+      <!-- Brand -->
+      <div class="md:col-span-5">
+        <div class="flex items-center gap-2.5 mb-4">
+          <div class="w-9 h-9 rounded-full bg-brand flex items-center justify-center">
+            <span class="font-display font-700 text-white text-base" style="font-style: italic">Q</span>
+          </div>
+          <span class="font-display font-700 text-fluid-lg text-ink">桥</span>
+        </div>
+        <p class="text-fluid-sm text-ink-muted leading-relaxed max-w-md">
+          材料检测工程师，AI 深度使用者。<br />
+          用 AI 让检测数据处理更高效，帮企业沉淀知识资产。
+        </p>
+      </div>
+
+      <!-- Nav -->
+      <div class="md:col-span-3">
+        <h4 class="font-display font-600 text-fluid-sm text-ink mb-4">导航</h4>
+        <ul class="space-y-2.5">
+          <li><a href="/about" class="text-fluid-sm text-ink-muted hover:text-brand transition-colors">关于我</a></li>
+          <li><a href="/services" class="text-fluid-sm text-ink-muted hover:text-brand transition-colors">服务项目</a></li>
+          <li><a href="/cases" class="text-fluid-sm text-ink-muted hover:text-brand transition-colors">案例展示</a></li>
+          <li><a href="/blog" class="text-fluid-sm text-ink-muted hover:text-brand transition-colors">技术博客</a></li>
+        </ul>
+      </div>
+
+      <!-- Contact -->
+      <div class="md:col-span-4">
+        <h4 class="font-display font-600 text-fluid-sm text-ink mb-4">联系</h4>
+        <ul class="space-y-2.5">
+          <li class="inline-flex items-center gap-2 text-fluid-sm text-ink-muted">
+            <svg class="w-4 h-4 text-brand" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M8 12h.01M12 12h.01M16 12h.01M21 12c0 4.418-4.03 8-9 8a9.863 9.863 0 01-4.255-.949L3 20l1.395-3.72C3.512 15.042 3 13.574 3 12c0-4.418 4.03-8 9-8s9 3.582 9 8z" />
+            </svg>
+            <span>微信 <a href="/contact" class="font-mono text-ink hover:text-brand transition-colors">believe1886</a></span>
+          </li>
+          <li class="inline-flex items-center gap-2 text-fluid-sm text-ink-muted">
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M13 10V3L4 14h7v7l9-11h-7z" />
+            </svg>
+            <span>闲鱼店铺 <span class="text-fluid-xs text-gold-deep italic">敬请期待</span></span>
+          </li>
+          <li class="inline-flex items-center gap-2 text-fluid-sm text-ink-muted">
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z" />
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M15 11a3 3 0 11-6 0 3 3 0 016 0z" />
+            </svg>
+            <span>深圳</span>
+          </li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="editorial-divider-thick mt-14 mb-6"></div>
+
+    <div class="flex flex-col sm:flex-row items-center justify-between gap-4">
+      <p class="text-fluid-xs text-ink-faint">
+        &copy; {year} 桥 / Qiao. All rights reserved.
+      </p>
+      <p class="text-fluid-xs text-ink-faint italic font-display">
+        让数据创造真实价值
+      </p>
+    </div>
+  </div>
+</footer>

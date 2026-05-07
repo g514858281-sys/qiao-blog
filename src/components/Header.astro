@@ -1,0 +1,120 @@
+---
+interface Props {
+  currentPath: string;
+}
+
+const { currentPath } = Astro.props;
+
+const navLinks = [
+  { href: '/', label: '首页' },
+  { href: '/about', label: '关于' },
+  { href: '/services', label: '服务' },
+  { href: '/cases', label: '案例' },
+  { href: '/blog', label: '博客' },
+  { href: '/contact', label: '联系' },
+];
+
+function isActive(href: string) {
+  if (href === '/') return currentPath === '/';
+  return currentPath.startsWith(href);
+}
+---
+
+<header class="fixed top-0 left-0 right-0 z-50" id="site-header">
+  <div class="absolute inset-0 bg-bg/85 backdrop-blur-xl border-b border-line/60"></div>
+  <nav class="relative max-w-6xl mx-auto px-6 h-16 md:h-20 flex items-center justify-between">
+    <!-- Logo -->
+    <a href="/" class="flex items-center gap-2.5 group">
+      <div class="w-9 h-9 rounded-full bg-brand flex items-center justify-center transition-transform group-hover:scale-105">
+        <span class="font-display font-700 text-white text-base" style="font-style: italic">Q</span>
+      </div>
+      <span class="font-display font-700 text-fluid-lg text-ink tracking-tight">
+        桥
+      </span>
+    </a>
+
+    <!-- Desktop Nav -->
+    <ul class="hidden md:flex items-center gap-8">
+      {navLinks.map(link => (
+        <li>
+          <a
+            href={link.href}
+            class:list={[
+              'relative text-fluid-sm font-medium transition-colors py-1',
+              isActive(link.href)
+                ? 'text-ink'
+                : 'text-ink-muted hover:text-ink',
+            ]}
+          >
+            {link.label}
+            {isActive(link.href) && (
+              <span class="absolute -bottom-1 left-0 right-0 h-px bg-brand"></span>
+            )}
+          </a>
+        </li>
+      ))}
+    </ul>
+
+    <!-- CTA -->
+    <a href="/contact" class="hidden md:inline-flex items-center gap-1.5 text-fluid-sm font-medium text-brand hover:text-brand-deep transition-colors">
+      联系咨询
+      <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M17 8l4 4m0 0l-4 4m4-4H3" />
+      </svg>
+    </a>
+
+    <!-- Mobile Menu Button -->
+    <button
+      id="mobile-menu-btn"
+      class="md:hidden flex items-center justify-center w-10 h-10 text-ink-muted hover:text-ink transition-colors"
+      aria-label="Toggle menu"
+    >
+      <svg class="w-5 h-5" id="menu-icon" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M4 6h16M4 12h16M4 18h16" />
+      </svg>
+      <svg class="w-5 h-5 hidden" id="close-icon" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M6 18L18 6M6 6l12 12" />
+      </svg>
+    </button>
+  </nav>
+
+  <!-- Mobile Menu -->
+  <div id="mobile-menu" class="hidden md:hidden relative border-t border-line">
+    <div class="absolute inset-0 bg-bg/95 backdrop-blur-xl"></div>
+    <ul class="relative px-6 py-4 space-y-1">
+      {navLinks.map(link => (
+        <li>
+          <a
+            href={link.href}
+            class:list={[
+              'block px-4 py-3 rounded-lg text-fluid-sm font-medium transition-colors',
+              isActive(link.href)
+                ? 'text-brand bg-brand-tint'
+                : 'text-ink-muted hover:text-ink hover:bg-bg-alt',
+            ]}
+          >
+            {link.label}
+          </a>
+        </li>
+      ))}
+      <li class="pt-2 mt-2 border-t border-line">
+        <a href="/contact" class="block px-4 py-3 text-fluid-sm font-medium text-brand">
+          联系咨询 →
+        </a>
+      </li>
+    </ul>
+  </div>
+</header>
+
+<script>
+  const btn = document.getElementById('mobile-menu-btn');
+  const menu = document.getElementById('mobile-menu');
+  const menuIcon = document.getElementById('menu-icon');
+  const closeIcon = document.getElementById('close-icon');
+
+  btn?.addEventListener('click', () => {
+    menu?.classList.toggle('hidden');
+    menuIcon?.classList.toggle('hidden');
+    closeIcon?.classList.toggle('hidden');
+  });
+</script>

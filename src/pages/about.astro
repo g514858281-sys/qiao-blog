@@ -1,0 +1,135 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+---
+
+<BaseLayout title="关于我" description="材料检测工程师 × AI 深度使用者">
+  <section class="pt-28 md:pt-36 pb-24">
+    <div class="max-w-6xl mx-auto px-6">
+      <!-- Header -->
+      <div class="max-w-3xl mb-16 md:mb-20">
+        <span class="eyebrow mb-6">关于我</span>
+        <h1 class="font-display font-700 text-fluid-5xl text-ink leading-[1.05] mb-6 mt-4 tracking-tight text-balance">
+          材料检测工程师
+          <br />
+          <span class="display-italic">AI 深度使用者</span>
+        </h1>
+        <p class="text-fluid-lg text-ink-muted leading-relaxed text-pretty">
+          3 年材料力学测试经验，专注于用 AI 技术提升检测数据处理效率。
+          从原始测试数据到专业分析报告，用技术让重复工作变得简单。
+        </p>
+      </div>
+
+      <div class="grid lg:grid-cols-12 gap-10 lg:gap-16">
+        <!-- Main content -->
+        <div class="lg:col-span-7 space-y-14">
+          <!-- Background -->
+          <div>
+            <div class="flex items-center gap-3 mb-6">
+              <span class="w-8 h-px bg-brand"></span>
+              <h2 class="font-display font-600 text-fluid-xs text-brand uppercase tracking-widest">专业背景</h2>
+            </div>
+            <div class="space-y-5 text-fluid-base text-ink-muted leading-relaxed">
+              <p>
+                高分子材料工程专业本科毕业，在深圳从事材料检测工作 3 年。日常负责力学测试（拉伸、压缩、弯曲、附着力、高温、循环疲劳等）、SEM、EDS、金相分析及数据处理。
+              </p>
+              <p>
+                工作中发现大量检测数据处理是重复性劳动，开始用 Python 编写自动化工具，再结合 AI 大模型能力，将原本耗时数小时的数据分析压缩到半小时内完成。这套方法论已在多个实际项目中验证。
+              </p>
+              <p>
+                在帮助自己和同行提效的过程中，逐渐积累了从检测数据处理到知识库构建的完整服务能力。
+              </p>
+            </div>
+          </div>
+
+          <!-- Philosophy -->
+          <div>
+            <div class="flex items-center gap-3 mb-6">
+              <span class="w-8 h-px bg-gold"></span>
+              <h2 class="font-display font-600 text-fluid-xs text-gold uppercase tracking-widest">做事原则</h2>
+            </div>
+            <div class="grid sm:grid-cols-2 gap-5">
+              {[
+                { title: '结果导向', desc: '不卖概念，交付可用的成果物' },
+                { title: '技术驱动', desc: 'AI 不是噱头，是实实在在的生产力工具' },
+                { title: '持续迭代', desc: '每个项目都沉淀为可复用的 SOP' },
+                { title: '诚实沟通', desc: '能做就做，做不了提前说' },
+              ].map(item => (
+                <div class="card-editorial p-6">
+                  <h3 class="font-display font-700 text-fluid-base text-ink mb-2 italic">{item.title}</h3>
+                  <p class="text-fluid-sm text-ink-muted leading-relaxed">{item.desc}</p>
+                </div>
+              ))}
+            </div>
+          </div>
+        </div>
+
+        <!-- Sidebar -->
+        <aside class="lg:col-span-5 space-y-6">
+          <!-- Skills -->
+          <div class="card-editorial p-7">
+            <h3 class="font-display font-600 text-fluid-xs text-ink uppercase tracking-widest mb-6">能力矩阵</h3>
+            <div class="space-y-5">
+              {[
+                { name: '材料力学测试', level: 90 },
+                { name: 'Python 数据处理', level: 80 },
+                { name: 'AI 应用与提示工程', level: 85 },
+                { name: '知识库体系设计', level: 75 },
+                { name: '自动化工具开发', level: 80 },
+              ].map(skill => (
+                <div>
+                  <div class="flex justify-between text-fluid-sm mb-2">
+                    <span class="text-ink">{skill.name}</span>
+                    <span class="text-ink-faint text-fluid-xs font-mono">{skill.level}</span>
+                  </div>
+                  <div class="h-1 bg-bg-alt rounded-full overflow-hidden">
+                    <div
+                      class="h-full bg-brand rounded-full transition-all duration-1000"
+                      style={`width: ${skill.level}%`}
+                    ></div>
+                  </div>
+                </div>
+              ))}
+            </div>
+          </div>
+
+          <!-- Tools -->
+          <div class="card-editorial p-7">
+            <h3 class="font-display font-600 text-fluid-xs text-ink uppercase tracking-widest mb-5">工具栈</h3>
+            <div class="flex flex-wrap gap-2">
+              {['Python', 'NumPy', 'Pandas', 'DeepSeek', 'GPT', 'PyQt5', 'Matplotlib', 'PyInstaller', 'Playwright'].map(tool => (
+                <span class="px-3 py-1.5 bg-bg-alt text-fluid-xs text-ink-muted rounded-full">
+                  {tool}
+                </span>
+              ))}
+            </div>
+          </div>
+
+          <!-- Info -->
+          <div class="card-editorial p-7">
+            <h3 class="font-display font-600 text-fluid-xs text-ink uppercase tracking-widest mb-5">基本信息</h3>
+            <ul class="space-y-3 text-fluid-sm">
+              <li class="flex items-center gap-3 text-ink-muted">
+                <svg class="w-4 h-4 text-brand flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z" />
+                </svg>
+                深圳
+              </li>
+              <li class="flex items-center gap-3 text-ink-muted">
+                <svg class="w-4 h-4 text-brand flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M21 13.255A23.931 23.931 0 0112 15c-3.183 0-6.22-.62-9-1.745M16 6V4a2 2 0 00-2-2h-4a2 2 0 00-2 2v2m4 6h.01M5 20h14a2 2 0 002-2V8a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z" />
+                </svg>
+                材料检测行业
+              </li>
+              <li class="flex items-center gap-3 text-ink-muted">
+                <svg class="w-4 h-4 text-brand flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.747 0 3.332.477 4.5 1.253v13C19.832 18.477 18.247 18 16.5 18c-1.746 0-3.332.477-4.5 1.253" />
+                </svg>
+                高分子材料工程
+              </li>
+            </ul>
+          </div>
+        </aside>
+      </div>
+    </div>
+  </section>
+</BaseLayout>

@@ -1,0 +1,80 @@
+---
+import BaseLayout from './BaseLayout.astro';
+
+interface Props {
+  title: string;
+  description: string;
+  date: Date;
+  tags?: string[];
+  backLink: string;
+  backLabel: string;
+}
+
+const { title, description, date, tags = [], backLink, backLabel } = Astro.props;
+
+const formattedDate = date.toLocaleDateString('zh-CN', {
+  year: 'numeric',
+  month: 'long',
+  day: 'numeric',
+});
+---
+
+<BaseLayout title={title} description={description}>
+  <article class="pt-32 md:pt-40 pb-24">
+    <div class="max-w-2xl mx-auto px-6">
+      <!-- Back link -->
+      <a
+        href={backLink}
+        class="inline-flex items-center gap-2 text-fluid-sm text-ink-muted hover:text-brand transition-colors mb-12 group"
+      >
+        <svg class="w-4 h-4 transition-transform group-hover:-translate-x-1" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M15 19l-7-7 7-7" />
+        </svg>
+        {backLabel}
+      </a>
+
+      <!-- Header -->
+      <header class="mb-12">
+        <div class="flex items-center gap-3 text-fluid-xs text-ink-faint mb-6 uppercase tracking-wider">
+          <time datetime={date.toISOString()}>{formattedDate}</time>
+          {tags.length > 0 && (
+            <>
+              <span class="w-px h-3 bg-line"></span>
+              <div class="flex gap-2">
+                {tags.map(tag => (
+                  <span class="text-brand">{tag}</span>
+                ))}
+              </div>
+            </>
+          )}
+        </div>
+        <h1 class="font-display font-700 text-fluid-4xl text-ink leading-tight mb-5 tracking-tight text-balance">
+          {title}
+        </h1>
+        <p class="text-fluid-lg text-ink-muted leading-relaxed text-pretty">
+          {description}
+        </p>
+      </header>
+
+      <div class="editorial-divider mb-12"></div>
+
+      <!-- Content -->
+      <div class="prose-editorial">
+        <slot />
+      </div>
+
+      <!-- Bottom -->
+      <div class="editorial-divider mt-16 mb-8"></div>
+
+      <a
+        href={backLink}
+        class="inline-flex items-center gap-2 text-fluid-sm text-ink-muted hover:text-brand transition-colors group"
+      >
+        <svg class="w-4 h-4 transition-transform group-hover:-translate-x-1" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M15 19l-7-7 7-7" />
+        </svg>
+        {backLabel}
+      </a>
+    </div>
+  </article>
+</BaseLayout>
